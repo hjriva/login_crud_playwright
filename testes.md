@@ -1,0 +1,93 @@
+URL: https://opensource-demo.orangehrmlive.com/web/index.php/auth/login
+
+LOGIN
+
+    LOGIN
+
+        Caminho feliz:
+        Título: deve logar ao digitar user e senha certos
+        Preparação: ir até a URL
+        Dado que estou na página de login e preenchi Username : Admin e Password : admin123 
+        Quando clico em "Login"
+        Então a URL altera para https://opensource-demo.orangehrmlive.com/web/index.php/dashboard/index
+
+
+        Caminho de erro (campos vazios)
+        Título: deve mostrar mensagem de Required ao tentar logar sem preencher os campos
+        Preparação: ir até a URL
+        Dado que estou na página de login e não preenchi nenhum campo
+        Quando clico em "Login"
+        Então vejo a mensagem "Required" abaixo de cada campo
+
+        Caminho de erro 2 (senha errada errado)
+        Título: deve mostrar mensagem de credenciais inválidas ao tentar logar com senha errada
+        Preparação: ir até a URL
+        Dado que estou na página de login e preenchi Username : Admin e Password : admin1234
+        Quando clico em "Login"
+        Então a mensagem de "Invalid credentials"
+
+
+CRUD 
+    READ
+        Caminho feliz
+        Preparação: ir até a URL e logar
+        Título: deve mostrar lista no corpo do html
+        Dado que estou logado
+        Quando clico na tela "Job titles"
+        Então vejo uma tabela dentro do body, com até 33 itens
+
+
+    describe(beforeEach: estar logado e na tela de job titles)
+
+        CREATE 
+   
+        (beforeEach: estou logado e na tela de Job Titles e cliquei adicionar item)
+
+    
+            Caminho feliz
+            Preparação: logar, ir na tela de job titles e adicionar item
+            Título: deve mostrar mensagem de sucesso e adicionar novo cargo na lista ao digitar titulo unico e salvar
+            Dado que digitei um titulo com nome unico
+            Quando clico em "Save"
+            Então vejo a mensagem de sucesso e o novo cargo aparece na lista
+
+            Caminho de erro (campo required vazio)
+            Preparação: logar, ir na tela de job titles e adicionar item
+            Título: deve mostrar mensagem de "required" ao não digitar titulo e salvar
+            Dado que não digitei um titulo
+            Quando clico em "Save"
+            Então vejo o "Required" embaixo do input required
+
+
+
+        UPDATE
+            Caminho feliz
+            Preparação: logar, ir na tela job titles, adicionar novo item X e clicar em editar item Y
+            Título: deve mostrar mensagem de sucesso e mudar o nome do título ao alterá-lo para nome único
+            Dado que estou na pagina pagina de edição de um job title Y e coloquei um nome A no title
+            Quando clico em Save
+            Então vejo a mensagem de sucesso no canto da tela e o referido item está com o nome escolhido
+
+            Caminho de erro
+            Título: deve mostrar mensagem de erro ao tentar alterar o nome de um item para um já existente
+            Preparação: logar, ir na tela job titles, adicionar novo item X e clicar em editar item Y
+            Dado que estou na pagina pagina de edição de um job title Y e coloquei um nome X no title
+            Quando clico em Save
+            Então vejo a mensagem de "already exists"
+
+
+        DELETE
+            Caminho feliz
+            Título: precias deletar item ao clicar em "yes"
+            Preparação: preciso estar logado, na tela de job titles, adicionei um item, cliquei no icone de lixeira do novo item
+            Dado que estou vendo o modal de confirmação
+	        Quando clico em "yes, delete"
+	        Entáo o modal fecha, a mensagem de sucesso aparece no canto da tela e o item não aparece mais na lista
+
+
+            Caminho de erro
+            Título: precisa parar o cancelamento ao clicar em "no"
+            Preparação: preciso estar logado, na tela de job titles, adicionei um item, cliquei no icone de lixeira do novo item
+	        Dado que estou vendo o modal de confirmação
+	        Quando clico em "No, Cancel"
+	        Entáo o modal fecha e o item permanece na lista
