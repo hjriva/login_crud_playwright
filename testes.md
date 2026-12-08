@@ -5,24 +5,45 @@ LOGIN
     LOGIN
 
         Caminho feliz:
-        Título: deve logar ao digitar user e senha certos
+        Título: Deve logar com credenciais corretas
         Preparação: ir até a URL
         Dado que estou na página de login e preenchi Username : Admin e Password : admin123 
         Quando clico em "Login"
         Então a URL altera para https://opensource-demo.orangehrmlive.com/web/index.php/dashboard/index
 
 
-        Caminho de erro (campos vazios)
-        Título: deve mostrar mensagem de Required ao tentar logar sem preencher os campos
+        Caminho de erro 1 
+        Título: Deve mostrar erro sem senha
         Preparação: ir até a URL
-        Dado que estou na página de login e não preenchi nenhum campo
+        Dado que estou na página de login, preenchi user mas não preenchi senha
         Quando clico em "Login"
-        Então vejo a mensagem "Required" abaixo de cada campo
+        Então vejo a mensagem "Required" abaixo do campo correspondente
 
-        Caminho de erro 2 (senha errada errado)
-        Título: deve mostrar mensagem de credenciais inválidas ao tentar logar com senha errada
+        Caminho de erro 2
+        Título: Deve mostrar erro sem user
         Preparação: ir até a URL
-        Dado que estou na página de login e preenchi Username : Admin e Password : admin1234
+        Dado que estou na página de login, preenchi senha mas não preenchi user
+        Quando clico em "Login"
+        Então vejo a mensagem "Required" abaixo do campo correspondente
+
+        Caminho de erro 3 (campos vazios)
+        Título: Deve mostrar erro com campos vazios
+        Preparação: ir até a URL
+        Dado que estou na página de login e não preenchi user e senha
+        Quando clico em "Login"
+        Então vejo a mensagem "Required" abaixo de ambos campos
+
+        Caminho de erro 4 (senha errada)
+        Título: Deve mostrar erro com senha errada
+        Preparação: ir até a URL
+        Dado que estou na página de login e preenchi Username: Admin e Password: admin1234
+        Quando clico em "Login"
+        Então a mensagem de "Invalid credentials"
+        
+        Caminho de erro 5 (user errado)
+        Título: Deve mostrar erro com senha errada
+        Preparação: ir até a URL
+        Dado que estou na página de login e preenchi Username: admins e Password: admin1234
         Quando clico em "Login"
         Então a mensagem de "Invalid credentials"
 

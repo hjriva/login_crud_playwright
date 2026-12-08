@@ -10,9 +10,11 @@ class LoginPage {
 
     this.requiredUsuario = this.grupoUsuario.getByText('Required', { exact: true })
     this.requiredSenha = this.grupoSenha.getByText('Required', { exact: true })
-    
+
     this.mensagemErro = page.getByText('Invalid credentials', { exact: true })
     this.mensagensRequired = page.getByText('Required', { exact: true })
+
+   
   }
 
   async abrir() { 
