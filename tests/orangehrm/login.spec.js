@@ -16,31 +16,38 @@ test.describe('Testes Login', () => {   //agrupa todos os testes que precisam ab
             await expect(page).toHaveURL(/dashboard/)
         })
 
-        test('Deve mostrar erro sem senha', async () => {
+        test('Deve mostrar "Required" sem senha', async () => {
             await paginaLogin.logar(usuarioValido.usuario, '')
             await expect(paginaLogin.requiredSenha).toBeVisible()
+            await expect(paginaLogin.requiredUsuario).toBeHidden()
+            await paginaLogin.confirmarNaTelaDeLogin()
         })
 
-        test('Deve mostrar erro sem user', async () => {
+        test('Deve mostrar "Required" sem user', async () => {
             await paginaLogin.logar('', usuarioValido.senha)
             await expect(paginaLogin.requiredUsuario).toBeVisible()
+            await expect(paginaLogin.requiredSenha).toBeHidden()
+             await paginaLogin.confirmarNaTelaDeLogin()
         })
 
-        test('Deve mostrar erro com campos vazios', async () => {
+        test('Deve mostrar "Required" com campos vazios', async () => {
             await paginaLogin.logar('', '')
             await expect(paginaLogin.requiredUsuario).toBeVisible()
             await expect(paginaLogin.requiredSenha).toBeVisible()
             await expect(paginaLogin.mensagensRequired).toHaveCount(2)
+             await paginaLogin.confirmarNaTelaDeLogin()
         })
 
-        test('Deve mostrar erro com senha errada', async () => {
+        test('Deve mostrar "Credenciais inválidas" com senha errada', async () => {
             await paginaLogin.logar(senhaErrada.usuario, senhaErrada.senha)
             await expect(paginaLogin.mensagemErro).toBeVisible()
+             await paginaLogin.confirmarNaTelaDeLogin()
         })
 
-        test('Deve mostrar erro com user errado', async () => {
+        test('Deve mostrar "Credenciais inválidas" com user errado', async () => {
             await paginaLogin.logar(userErrado.usuario, userErrado.senha)
             await expect(paginaLogin.mensagemErro).toBeVisible()
+            await paginaLogin.confirmarNaTelaDeLogin()
         })
 
         

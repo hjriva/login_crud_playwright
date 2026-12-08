@@ -1,3 +1,5 @@
+const {expect } = require('@playwright/test')
+
 class LoginPage {
   constructor(page) {
     this.page = page
@@ -27,6 +29,11 @@ class LoginPage {
 
     await this.botaoLogin.click()
    }
+
+  async confirmarNaTelaDeLogin() {
+    await expect(this.page).not.toHaveURL(/dashboard/)
+    await expect(this.botaoLogin).toBeVisible()
+  }
 }
 
 module.exports = { LoginPage }

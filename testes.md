@@ -13,35 +13,35 @@ LOGIN
 
 
         Caminho de erro 1 
-        Título: Deve mostrar erro sem senha
+        Título: Deve mostrar "Required" sem senha
         Preparação: ir até a URL
         Dado que estou na página de login, preenchi user mas não preenchi senha
         Quando clico em "Login"
         Então vejo a mensagem "Required" abaixo do campo correspondente
 
         Caminho de erro 2
-        Título: Deve mostrar erro sem user
+        Título: Deve mostrar "Required" sem user
         Preparação: ir até a URL
         Dado que estou na página de login, preenchi senha mas não preenchi user
         Quando clico em "Login"
         Então vejo a mensagem "Required" abaixo do campo correspondente
 
         Caminho de erro 3 (campos vazios)
-        Título: Deve mostrar erro com campos vazios
+        Título: Deve mostrar "Required" com campos vazios
         Preparação: ir até a URL
         Dado que estou na página de login e não preenchi user e senha
         Quando clico em "Login"
         Então vejo a mensagem "Required" abaixo de ambos campos
 
         Caminho de erro 4 (senha errada)
-        Título: Deve mostrar erro com senha errada
+        Título: Deve mostrar "Credenciais inválidas" com senha errada
         Preparação: ir até a URL
         Dado que estou na página de login e preenchi Username: Admin e Password: admin1234
         Quando clico em "Login"
         Então a mensagem de "Invalid credentials"
         
         Caminho de erro 5 (user errado)
-        Título: Deve mostrar erro com senha errada
+        Título: Deve mostrar "Credenciais inválidas" com senha errada
         Preparação: ir até a URL
         Dado que estou na página de login e preenchi Username: admins e Password: admin1234
         Quando clico em "Login"
