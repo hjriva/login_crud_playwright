@@ -7,4 +7,5 @@ node_modules/
 /playwright/.cache/
 /playwright/.auth/
 
-/tests/example.spec.js/
+/tests/example.spec.js
+/tests/teste.spec.js
