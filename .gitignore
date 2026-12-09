@@ -9,3 +9,6 @@ node_modules/
 
 /tests/example.spec.js
 /tests/teste.spec.js
+
+
+playwright/.auth/

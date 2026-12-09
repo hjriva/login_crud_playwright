@@ -36,6 +36,28 @@ export default defineConfig({
   /* Configure projects for major browsers */
   projects: [
     {
+      name: 'setup',
+      testMatch: /.*\.setup\.js/,
+    },
+
+    // 2. Testes de Login: Rodam no Chromium SEM sessão salva (deslogado)
+    {
+      name: 'login-tests',
+      testMatch: /.*login\.spec\.js/,
+      use: { ...devices['Desktop Chrome'] },
+    },
+
+    // 3. Testes do CRUD: Rodam no Chromium COM sessão salva e dependem do setup
+    {
+      name: 'chromium',
+      testIgnore: [/.*login\.spec\.js/, /.*\.setup\.js/],
+      use: {
+        ...devices['Desktop Chrome'],
+        storageState: 'playwright/.auth/user.json',
+      },
+      dependencies: ['setup'],
+    },
+   /* {
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },
     },
@@ -48,7 +70,7 @@ export default defineConfig({
     {
       name: 'webkit',
       use: { ...devices['Desktop Safari'] },
-    },
+    },*/
 
     /* Test against mobile viewports. */
     // {
