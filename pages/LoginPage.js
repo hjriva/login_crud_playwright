@@ -3,7 +3,7 @@ const {expect } = require('@playwright/test')
 class LoginPage {
   constructor(page) {
     this.page = page
-    this.campoUsuario = page.getByRole('textbox', { name: 'Username' })
+    this.campoUsuario = page.getByPlaceholder('Username')
     this.campoSenha = page.getByPlaceholder('Password')
     this.botaoLogin = page.getByRole('button', { name: 'Login' })
 
