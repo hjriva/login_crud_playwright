@@ -15,6 +15,8 @@ class JobTitlesPage {
     this.linhasTabela = page.locator('.oxd-table-body .oxd-table-card')
     this.botaoAdicionar = page.getByRole('button', { name: 'Add' })
 
+
+
     //formulario de adicionar
   
   // JobTitlesPage.js (no constructor)
@@ -27,6 +29,9 @@ class JobTitlesPage {
 
     //feedbacks
     this.mensagemSucesso = page.locator('.oxd-toast--success').getByText('Successfully Saved')
+    this.mensagemAtualizado = page.locator('.oxd-toast--success').getByText('Successfully Updated')
+    this.mensagemDeletado = page.locator('.oxd-toast--success').getByText('Successfully Deleted')
+
     
    //form de edicao
    this.editarTituloForm = page.locator(".oxd-input.oxd-input--focus")
@@ -71,9 +76,10 @@ class JobTitlesPage {
 
 
   async editarItem(cargoEditar, novoCargo) {
-    this.obterLinhaDoCargo(cargoEditar).locator('i.oxd-icon.bi-pencil-fill').click()
-    this.editarTituloForm.fill(novoCargo)
-    this.botaoSalvar.click()
+    await this.obterLinhaDoCargo(cargoEditar).locator('i.oxd-icon.bi-pencil-fill').click()
+    await expect (this.campoTitulo).toHaveValue(cargoEditar)
+    await this.campoTitulo.fill(novoCargo)
+    await this.botaoSalvar.click()
 
   }
 

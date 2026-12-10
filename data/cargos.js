@@ -1,9 +1,12 @@
-const novoCargo = `Database Developer ${Date.now()}`
+// data/cargos.js
+function gerarCargosTeste() {
+  const sufixo = `${Date.now()}-${Math.floor(Math.random() * 1000)}`
 
-const cargoTesteUpdate = `Cloud Database Specialist ${Date.now()}`
+  return {
+    cargoPrincipal: `Database Developer ${sufixo}`,
+    cargoExistente: `Cloud Specialist ${sufixo}`,
+    cargoEditado: `Senior Architect ${sufixo}`
+  }
+}
 
-const cargoTesteUpdate2 = `Manager123456`
-
-
-
-module.exports = { novoCargo, cargoTesteUpdate, cargoTesteUpdate2 }
+module.exports = { gerarCargosTeste }

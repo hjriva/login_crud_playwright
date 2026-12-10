@@ -45,10 +45,9 @@ test.describe('Testes Login', () => {   //agrupa todos os testes que precisam ab
         })
 
         test('Deve mostrar "Credenciais inválidas" com user errado', async () => {
-            await jobTitlesPage.adicionarItem('')
-            await expect(jobTitlesPage.erroTituloObrigatorio).toHaveText('Required')
-            await expect(jobTitlesPage.campoTitulo).toHaveClass(/oxd-input--error/)
+            await paginaLogin.logar(userErrado.usuario, userErrado.senha)
+            await expect(paginaLogin.mensagemErro).toBeVisible()
+            await paginaLogin.confirmarNaTelaDeLogin()
         })
-
         
 })

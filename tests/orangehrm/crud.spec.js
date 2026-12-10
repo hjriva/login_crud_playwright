@@ -1,6 +1,6 @@
 const { test, expect } = require('@playwright/test')
 const { JobTitlesPage } = require('../../pages/JobTitlesPage.js')
-const { novoCargo, cargoTesteUpdate, cargoTesteUpdate2 } = require('../../data/cargos.js') 
+const { gerarCargosTeste } = require('../../data/cargos.js')
 
 test.describe('READ', () => {
     let jobTitlesPage
@@ -37,9 +37,11 @@ test.describe('Na página JobTitles (CREATE, UPDATE E DELETE)', () => {
 });
 
     test('Deve adicionar novo item com título único', async () => { 
-        await jobTitlesPage.adicionarItem(novoCargo)
-        await expect(jobTitlesPage.mensagemSucesso).toBeVisible({ timeout: 15000 })
-        await expect(jobTitlesPage.obterLinhaDoCargo(novoCargo)).toBeVisible()
+        const { cargoPrincipal } = gerarCargosTeste()
+
+        await jobTitlesPage.adicionarItem(cargoPrincipal)
+        await expect(jobTitlesPage.mensagemSucesso).toBeVisible()
+        await expect(jobTitlesPage.obterLinhaDoCargo(cargoPrincipal)).toBeVisible()
     })
 
     test('Deve mostrar mensagem de "required" ao tentar criar sem título', async () => {
@@ -48,19 +50,20 @@ test.describe('Na página JobTitles (CREATE, UPDATE E DELETE)', () => {
         await expect(jobTitlesPage.campoTitulo).toHaveClass(/oxd-input--error/);     
     })
 
-    test.describe('UPDATE E DELETE', async ({page}) => {
-            test.beforeEach(async ({ page }) => {
-                await jobTitlesPage.adicionarItem(cargoTesteUpdate)
-                await jobTitlesPage.adicionarItem(cargoTesteUpdate2)
-        });
+    test.describe('UPDATE E DELETE', () => {
+        let dados
 
-            test('Deve alterar item com nome único', async () => {
-                jobTitlesPage.editarItem(cargoTesteUpdate, `${cargoTesteUpdate}2`)
-                //await msg de sucesso
-                //await achar o item editado na lista
-            })
+        test.beforeEach(async () => {
+            dados = gerarCargosTeste()
+            await jobTitlesPage.adicionarItem(dados.cargoPrincipal)
+            await jobTitlesPage.adicionarItem(dados.cargoExistente)
+        })
 
-
+        test('Deve alterar item com nome único', async () => {
+            await jobTitlesPage.editarItem(dados.cargoPrincipal, dados.cargoEditado)
+            await expect(jobTitlesPage.mensagemAtualizado).toBeVisible()
+            await expect(jobTitlesPage.obterLinhaDoCargo(dados.cargoEditado)).toBeVisible()
+        })
     })
 
 })
