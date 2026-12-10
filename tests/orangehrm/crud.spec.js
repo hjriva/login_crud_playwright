@@ -42,10 +42,14 @@ test.describe('Na página JobTitles (CREATE, UPDATE E DELETE)', () => {
         await expect(jobTitlesPage.obterLinhaDoCargo(novoCargo)).toBeVisible()
     })
 
-   /* test('Deve mostrar mensagem de "required" ao tentar criar sem título', async () => {
+    test('Deve mostrar mensagem de "required" ao tentar criar sem título', async () => {
         await jobTitlesPage.adicionarItem('')
+       //await expect(jobTitlesPage.erroTituloObrigatorio).toBeVisible();
+        await expect(jobTitlesPage.erroTituloObrigatorio).toHaveText('Required');
+        await expect(jobTitlesPage.campoTitulo).toHaveClass(/oxd-input--error/);
 
 
-    })*/
+         
+    })
 
 })

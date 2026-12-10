@@ -16,12 +16,21 @@ class JobTitlesPage {
     this.botaoAdicionar = page.getByRole('button', { name: 'Add' })
 
     //formulario de adicionar
-    this.campoTitulo = page.locator('.oxd-form input.oxd-input').first()
-    this.botaoSalvar = page.getByRole('button', { name: 'Save' })
+  
+  // JobTitlesPage.js (no constructor)
+      this.grupoTitulo = this.page
+  .locator('.oxd-input-group')
+  .filter({ has: this.page.getByText('Job Title') })
+      this.campoTitulo = this.grupoTitulo.getByRole('textbox')
+    this.erroTituloObrigatorio = this.grupoTitulo.locator('.oxd-input-field-error-message')
+    this.botaoSalvar = this.page.getByRole('button', { name: 'Save' })
 
     //feedbacks
     this.mensagemSucesso = page.locator('.oxd-toast--success').getByText('Successfully Saved')
-    this.mensagemRequired = page.getByText('Required', { exact: true })
+    
+
+
+  
   }
 
   async irParaDashboard() { 
@@ -43,12 +52,17 @@ class JobTitlesPage {
   }
   
 
+  // JobTitlesPage.js
   async adicionarItem(cargoNovo) {
     await this.botaoAdicionar.click()
-    await this.campoTitulo.fill(cargoNovo)
+    await this.campoTitulo.click()
+    if (cargoNovo) {
+      await this.campoTitulo.fill(cargoNovo)
+    } else {
+      await this.campoTitulo.clear()
+    }
     await this.botaoSalvar.click()
-
-  }
+}
 
   obterLinhaDoCargo(nomeCargo) { //sem async por não desempenhar uma ação, somente retorna um locator
     return this.linhasTabela.filter({ hasText: nomeCargo })
