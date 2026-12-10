@@ -1,5 +1,6 @@
 const { test, expect } = require('@playwright/test')
 const { JobTitlesPage } = require('../../pages/JobTitlesPage.js')
+const { novoCargo } = require('../../data/cargos.js') 
 
 test.describe('READ', () => {
     let jobTitlesPage
@@ -28,3 +29,23 @@ test('Deve mostrar lista no corpo do html', async () => {
 })
 })
 
+test.describe('Na página JobTitles (CREATE, UPDATE E DELETE)', () => {
+    let jobTitlesPage
+    test.beforeEach(async ({ page }) => {
+    jobTitlesPage = new JobTitlesPage(page);
+    await jobTitlesPage.abrirDireto();
+});
+
+    test('Deve adicionar novo item com título único', async () => { 
+        await jobTitlesPage.adicionarItem(novoCargo)
+        await expect(jobTitlesPage.mensagemSucesso).toBeVisible({ timeout: 15000 })
+        await expect(jobTitlesPage.obterLinhaDoCargo(novoCargo)).toBeVisible()
+    })
+
+   /* test('Deve mostrar mensagem de "required" ao tentar criar sem título', async () => {
+        await jobTitlesPage.adicionarItem('')
+
+
+    })*/
+
+})

@@ -1,17 +1,27 @@
+const {expect } = require('@playwright/test')
+
 class JobTitlesPage {
   constructor(page) {
     this.page = page
 
-    
+    //navegação na dashboard/admin
     this.menuAdmin = page.getByRole('link', { name: 'Admin' })
     this.menuJob = page.getByRole('listitem').filter({ hasText: 'Job' }).locator('i')
     this.opcaoJobTitles = page.getByRole('menuitem', { name: 'Job Titles' })
 
-    
+    //elementos da pagina job titles
     this.tituloPagina = page.getByRole('heading', { name: 'Job Titles' })
     this.tabela = page.locator('.oxd-table')
     this.linhasTabela = page.locator('.oxd-table-body .oxd-table-card')
     this.botaoAdicionar = page.getByRole('button', { name: 'Add' })
+
+    //formulario de adicionar
+    this.campoTitulo = page.locator('.oxd-form input.oxd-input').first()
+    this.botaoSalvar = page.getByRole('button', { name: 'Save' })
+
+    //feedbacks
+    this.mensagemSucesso = page.locator('.oxd-toast--success').getByText('Successfully Saved')
+    this.mensagemRequired = page.getByText('Required', { exact: true })
   }
 
   async irParaDashboard() { 
@@ -31,6 +41,19 @@ class JobTitlesPage {
       waitUntil: 'domcontentloaded'
     })
   }
+  
+
+  async adicionarItem(cargoNovo) {
+    await this.botaoAdicionar.click()
+    await this.campoTitulo.fill(cargoNovo)
+    await this.botaoSalvar.click()
+
+  }
+
+  obterLinhaDoCargo(nomeCargo) { //sem async por não desempenhar uma ação, somente retorna um locator
+    return this.linhasTabela.filter({ hasText: nomeCargo })
+  }
+
 }
 
 module.exports = { JobTitlesPage }

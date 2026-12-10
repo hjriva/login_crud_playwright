@@ -1,14 +1,16 @@
-import { test as setup, expect } from '@playwright/test';
-import { LoginPage } from '../pages/LoginPage.js'; 
-const { usuarioValido } = require('../data/users.js') 
+const { test: setup, expect } = require('@playwright/test')
+const { LoginPage } = require('../pages/LoginPage.js')
+const { usuarioValido } = require('../data/users.js')
 
-const authFile = 'playwright/.auth/user.json';
+const authFile = 'playwright/.auth/user.json'
 
 setup('autenticar usuário admin', async ({ page }) => {
   const loginPage = new LoginPage(page);
-
-  await page.goto('https://opensource-demo.orangehrmlive.com/web/index.php/auth/login');
+  await loginPage.abrir();
   await loginPage.logar(usuarioValido.usuario, usuarioValido.senha);
-  await expect(page).toHaveURL(/.*dashboard\/index/);
+  await expect(page).toHaveURL(/dashboard\/index/, {
+    timeout: 15000
+  });
+
   await page.context().storageState({ path: authFile });
-});
+}, { timeout: 60000 });

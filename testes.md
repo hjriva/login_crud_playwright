@@ -67,14 +67,14 @@ CRUD
     
             Caminho feliz
             Preparação: logar, ir na tela de job titles e adicionar item
-            Título: deve mostrar mensagem de sucesso e adicionar novo cargo na lista ao digitar titulo unico e salvar
+            Título: Deve adicionar novo item com título único
             Dado que digitei um titulo com nome unico
             Quando clico em "Save"
             Então vejo a mensagem de sucesso e o novo cargo aparece na lista
 
             Caminho de erro (campo required vazio)
             Preparação: logar, ir na tela de job titles e adicionar item
-            Título: deve mostrar mensagem de "required" ao não digitar titulo e salvar
+            Título: deve mostrar mensagem de "required" ao tentar criar sem título
             Dado que não digitei um titulo
             Quando clico em "Save"
             Então vejo o "Required" embaixo do input required

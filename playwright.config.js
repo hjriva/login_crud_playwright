@@ -14,6 +14,16 @@ import { defineConfig, devices } from '@playwright/test';
  */
 export default defineConfig({
   testDir: './tests',
+  
+  timeout: 60000, // Dá 60s para o teste inteiro (antes era 30s)
+  expect: {
+    timeout: 15000, // Dá 15s para as validações (toasts, redirecionamentos)
+  },
+  use: {
+    baseURL: 'https://opensource-demo.orangehrmlive.com',
+    navigationTimeout: 45000, // Dá 45s especificamente para o page.goto() carregar em rede lenta
+    trace: 'on-first-retry',
+  },
   /* Run tests in files in parallel */
   fullyParallel: false,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
@@ -28,13 +38,13 @@ export default defineConfig({
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: 'html',
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
-  use: {
+  /*use: {
     /* Base URL to use in actions like `await page.goto('')`. */
     // baseURL: 'http://localhost:3000',
 
-    /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
+    /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer 
     trace: 'on-first-retry',
-  },
+  },*/
 
   /* Configure projects for major browsers */
   projects: [
