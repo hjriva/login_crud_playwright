@@ -1,6 +1,6 @@
 const { test, expect } = require('@playwright/test')
 const { JobTitlesPage } = require('../../pages/JobTitlesPage.js')
-const { novoCargo } = require('../../data/cargos.js') 
+const { novoCargo, cargoTesteUpdate, cargoTesteUpdate2 } = require('../../data/cargos.js') 
 
 test.describe('READ', () => {
     let jobTitlesPage
@@ -44,12 +44,23 @@ test.describe('Na página JobTitles (CREATE, UPDATE E DELETE)', () => {
 
     test('Deve mostrar mensagem de "required" ao tentar criar sem título', async () => {
         await jobTitlesPage.adicionarItem('')
-       //await expect(jobTitlesPage.erroTituloObrigatorio).toBeVisible();
         await expect(jobTitlesPage.erroTituloObrigatorio).toHaveText('Required');
-        await expect(jobTitlesPage.campoTitulo).toHaveClass(/oxd-input--error/);
+        await expect(jobTitlesPage.campoTitulo).toHaveClass(/oxd-input--error/);     
+    })
+
+    test.describe('UPDATE E DELETE', async ({page}) => {
+            test.beforeEach(async ({ page }) => {
+                await jobTitlesPage.adicionarItem(cargoTesteUpdate)
+                await jobTitlesPage.adicionarItem(cargoTesteUpdate2)
+        });
+
+            test('Deve alterar item com nome único', async () => {
+                jobTitlesPage.editarItem(cargoTesteUpdate, `${cargoTesteUpdate}2`)
+                //await msg de sucesso
+                //await achar o item editado na lista
+            })
 
 
-         
     })
 
 })

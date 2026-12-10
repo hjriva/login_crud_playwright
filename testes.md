@@ -84,13 +84,13 @@ CRUD
         UPDATE
             Caminho feliz
             Preparação: logar, ir na tela job titles, adicionar novo item X e clicar em editar item Y
-            Título: deve mostrar mensagem de sucesso e mudar o nome do título ao alterá-lo para nome único
+            Título: Deve alterar item com nome único
             Dado que estou na pagina pagina de edição de um job title Y e coloquei um nome A no title
             Quando clico em Save
             Então vejo a mensagem de sucesso no canto da tela e o referido item está com o nome escolhido
 
             Caminho de erro
-            Título: deve mostrar mensagem de erro ao tentar alterar o nome de um item para um já existente
+            Título: Deve impedir edição de item repetido
             Preparação: logar, ir na tela job titles, adicionar novo item X e clicar em editar item Y
             Dado que estou na pagina pagina de edição de um job title Y e coloquei um nome X no title
             Quando clico em Save
@@ -99,7 +99,7 @@ CRUD
 
         DELETE
             Caminho feliz
-            Título: precias deletar item ao clicar em "yes"
+            Título: precisa deletar item ao clicar em "yes"
             Preparação: preciso estar logado, na tela de job titles, adicionei um item, cliquei no icone de lixeira do novo item
             Dado que estou vendo o modal de confirmação
 	        Quando clico em "yes, delete"

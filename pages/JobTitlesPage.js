@@ -28,7 +28,8 @@ class JobTitlesPage {
     //feedbacks
     this.mensagemSucesso = page.locator('.oxd-toast--success').getByText('Successfully Saved')
     
-
+   //form de edicao
+   this.editarTituloForm = page.locator(".oxd-input.oxd-input--focus")
 
   
   }
@@ -66,6 +67,14 @@ class JobTitlesPage {
 
   obterLinhaDoCargo(nomeCargo) { //sem async por não desempenhar uma ação, somente retorna um locator
     return this.linhasTabela.filter({ hasText: nomeCargo })
+  }
+
+
+  async editarItem(cargoEditar, novoCargo) {
+    this.obterLinhaDoCargo(cargoEditar).locator('i.oxd-icon.bi-pencil-fill').click()
+    this.editarTituloForm.fill(novoCargo)
+    this.botaoSalvar.click()
+
   }
 
 }
