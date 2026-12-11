@@ -112,3 +112,40 @@ CRUD
 	        Dado que estou vendo o modal de confirmação
 	        Quando clico em "No, Cancel"
 	        Entáo o modal fecha e o item permanece na lista
+
+TESTE E2E
+
+    Teste de login
+        Acessar https://opensource-demo.orangehrmlive.com/web/index.php/auth/login
+        Clicar no input de User
+        Digitar user correto
+        Clicar no input de senha
+        digitar senha correta
+        clicar em login
+        Acessar dashboard
+
+    Acesso Admin
+        Clicar Admin
+        Clicar em Job
+        Clicar em Job Titles
+        Ver lista
+
+    Adicionar item
+        Clicar em add
+        Digitar título único
+        Clicar Save
+        Ver mensagem
+        Ver item na lista
+    
+    Atualizar item 
+        Clicar no botão de lápis
+        Digitar nome único
+        Salvar
+        Ver mensagem
+        Ver item na lista
+
+    Deletar item
+        Clicar no botão de excluir
+        Ver modal
+        Confirmar
+        Ver lista sem o item    

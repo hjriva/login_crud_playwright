@@ -37,7 +37,6 @@ class JobTitlesPage {
   
   }
 
-  
 
   async irParaDashboard() { 
     await this.page.goto('https://opensource-demo.orangehrmlive.com/web/index.php/dashboard/index', {
@@ -51,15 +50,28 @@ class JobTitlesPage {
     await this.opcaoJobTitles.click()
   }
 
+
   async abrirDireto() { //para teste de create, update e delete 
-    await this.page.goto('https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewJobTitleList', {
+    await this.page.goto('/web/index.php/admin/viewJobTitleList', {
       waitUntil: 'domcontentloaded'
     })
+
+    // Se a sessão do user.json expirou e caiu no Login, refaz o login automaticamente
+    /*const campoUsuario = this.page.getByRole('textbox', { name: 'Username' })
+    if (await campoUsuario.isVisible({ timeout: 3000 }).catch(() => false)) {
+      await campoUsuario.fill(usuarioValido.usuario)
+      await this.page.getByRole('textbox', { name: 'Password' }).fill(usuarioValido.senha)
+      await this.page.getByRole('button', { name: 'Login' }).click()
+
+      await this.page.goto('/web/index.php/admin/viewJobTitleList', {
+        waitUntil: 'domcontentloaded'
+      })
+    }*/
   }
   
 
   // JobTitlesPage.js
-async adicionarItem(cargoNovo) {
+  async adicionarItem(cargoNovo) {
     await this.botaoAdicionar.click()
     await this.campoTitulo.click()
     if (cargoNovo) {
