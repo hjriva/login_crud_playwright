@@ -41,7 +41,8 @@ test.describe('CREATE, UPDATE E DELETE (pag. JobTitles)', () => {
 
         await jobTitlesPage.adicionarItem(cargoPrincipal)
         await expect(jobTitlesPage.mensagemSucesso).toBeVisible()
-        await expect(jobTitlesPage.obterLinhaDoCargo(cargoPrincipal)).toBeVisible()
+        const linha = await jobTitlesPage.encontrarLinhaComPaginacao(cargoPrincipal)
+        await expect(linha).toBeVisible()
     })
 
     test('Deve mostrar mensagem de "required" ao tentar criar sem título', async () => {
@@ -62,7 +63,8 @@ test.describe('CREATE, UPDATE E DELETE (pag. JobTitles)', () => {
         test('Deve alterar item com nome único', async () => {
             await jobTitlesPage.editarItem(dados.cargoPrincipal, dados.cargoEditado)
             await expect(jobTitlesPage.mensagemAtualizado).toBeVisible()
-            await expect(jobTitlesPage.obterLinhaDoCargo(dados.cargoEditado)).toBeVisible()
+            const linhaEditada = await jobTitlesPage.encontrarLinhaComPaginacao(dados.cargoEditado)
+            await expect(linhaEditada).toBeVisible()
         })
 
         test('Deve impedir edição de item repetido', async () => {

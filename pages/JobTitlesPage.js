@@ -33,9 +33,7 @@ class JobTitlesPage {
     this.mensagemDeletado = page.locator('.oxd-toast--success').getByText('Successfully Deleted')
 
     
-   //form de edicao
-   this.editarTituloForm = page.locator(".oxd-input.oxd-input--focus")
-
+  
   
   }
 
@@ -61,35 +59,55 @@ class JobTitlesPage {
   
 
   // JobTitlesPage.js
-  async adicionarItem(cargoNovo) {
+async adicionarItem(cargoNovo) {
     await this.botaoAdicionar.click()
     await this.campoTitulo.click()
     if (cargoNovo) {
       await this.campoTitulo.fill(cargoNovo)
-      await this.botaoSalvar.click()
-      await expect(this.tabela).toBeVisible()
     } else {
       await this.campoTitulo.clear()
-      await this.botaoSalvar.click()
     }
+    await this.botaoSalvar.click()
   }
 
   obterLinhaDoCargo(nomeCargo) { //sem async por não desempenhar uma ação, somente retorna um locator
     return this.linhasTabela.filter({ hasText: nomeCargo })
   }
 
+  async encontrarLinhaComPaginacao(nomeCargo) { //para achar itens em outras paginas
+    await expect(this.linhasTabela.first()).toBeVisible()
 
-  async editarItem(cargoEditar, novoCargo) {
-    await this.obterLinhaDoCargo(cargoEditar).locator('i.oxd-icon.bi-pencil-fill').click()
-    await expect (this.campoTitulo).toHaveValue(cargoEditar)
-    await this.campoTitulo.fill(novoCargo)
-    await this.botaoSalvar.click()
+    const botaoProximaPagina = this.page.locator('.oxd-pagination-page-item--previous-next').filter({
+      has: this.page.locator('i.bi-chevron-right')
+    })
 
+    while (true) {
+      const linha = this.obterLinhaDoCargo(nomeCargo)
+
+      if ((await linha.count()) > 0) {
+        return linha
+      }
+
+      if ((await botaoProximaPagina.count()) === 0) {
+        return linha
+      }
+
+      await botaoProximaPagina.click()
+      await expect(this.linhasTabela.first()).toBeVisible()
+    }
   }
 
+  async editarItem(cargoEditar, novoCargo) {
+    const linha = await this.encontrarLinhaComPaginacao(cargoEditar)
+    await linha.locator('i.oxd-icon.bi-pencil-fill').click()
+    await expect(this.campoTitulo).toHaveValue(cargoEditar)
+    await this.campoTitulo.fill(novoCargo)
+    await this.botaoSalvar.click()
+  }
 
   async excluirItem(nomeCargo) {
-    await this.obterLinhaDoCargo(nomeCargo).locator('i.oxd-icon.bi-trash').click()
+    const linha = await this.encontrarLinhaComPaginacao(nomeCargo)
+    await linha.locator('i.oxd-icon.bi-trash').click()
   }
 
   async confirmarExclusao() {
