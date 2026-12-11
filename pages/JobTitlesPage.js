@@ -39,6 +39,8 @@ class JobTitlesPage {
   
   }
 
+  
+
   async irParaDashboard() { 
     await this.page.goto('https://opensource-demo.orangehrmlive.com/web/index.php/dashboard/index', {
       waitUntil: 'domcontentloaded'
@@ -64,11 +66,13 @@ class JobTitlesPage {
     await this.campoTitulo.click()
     if (cargoNovo) {
       await this.campoTitulo.fill(cargoNovo)
+      await this.botaoSalvar.click()
+      await expect(this.tabela).toBeVisible()
     } else {
       await this.campoTitulo.clear()
+      await this.botaoSalvar.click()
     }
-    await this.botaoSalvar.click()
-}
+  }
 
   obterLinhaDoCargo(nomeCargo) { //sem async por não desempenhar uma ação, somente retorna um locator
     return this.linhasTabela.filter({ hasText: nomeCargo })
@@ -81,6 +85,19 @@ class JobTitlesPage {
     await this.campoTitulo.fill(novoCargo)
     await this.botaoSalvar.click()
 
+  }
+
+
+  async excluirItem(nomeCargo) {
+    await this.obterLinhaDoCargo(nomeCargo).locator('i.oxd-icon.bi-trash').click()
+  }
+
+  async confirmarExclusao() {
+    await this.page.getByRole('button', { name: 'Yes, Delete' }).click()
+  }
+
+  async cancelarExclusao() {
+    await this.page.getByRole('button', { name: 'No, Cancel' }).click()
   }
 
 }

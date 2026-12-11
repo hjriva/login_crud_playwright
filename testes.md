@@ -99,7 +99,7 @@ CRUD
 
         DELETE
             Caminho feliz
-            Título: precisa deletar item ao clicar em "yes"
+            Título: Deletar item ao clicar em "yes"
             Preparação: preciso estar logado, na tela de job titles, adicionei um item, cliquei no icone de lixeira do novo item
             Dado que estou vendo o modal de confirmação
 	        Quando clico em "yes, delete"
@@ -107,7 +107,7 @@ CRUD
 
 
             Caminho de erro
-            Título: precisa parar o cancelamento ao clicar em "no"
+            Título: Parar o cancelamento ao clicar em "no"
             Preparação: preciso estar logado, na tela de job titles, adicionei um item, cliquei no icone de lixeira do novo item
 	        Dado que estou vendo o modal de confirmação
 	        Quando clico em "No, Cancel"

@@ -3,9 +3,10 @@ function gerarCargosTeste() {
   const sufixo = `${Date.now()}-${Math.floor(Math.random() * 1000)}`
 
   return {
-    cargoPrincipal: `Database Developer ${sufixo}`,
-    cargoExistente: `Cloud Specialist ${sufixo}`,
-    cargoEditado: `Senior Architect ${sufixo}`
+    cargoPrincipal: `AAA Database Developer ${sufixo}`,
+    cargoExistente: `AAA Cloud Specialist ${sufixo}`,
+    cargoEditado: `AAA Senior Architect ${sufixo}`,
+    cargoDeletar: `AAA Archivist ${sufixo}`
   }
 }
 

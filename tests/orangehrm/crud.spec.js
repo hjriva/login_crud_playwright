@@ -29,7 +29,7 @@ test('Deve mostrar lista no corpo do html', async () => {
 })
 })
 
-test.describe('Na página JobTitles (CREATE, UPDATE E DELETE)', () => {
+test.describe('CREATE, UPDATE E DELETE (pag. JobTitles)', () => {
     let jobTitlesPage
     test.beforeEach(async ({ page }) => {
     jobTitlesPage = new JobTitlesPage(page);
@@ -50,7 +50,7 @@ test.describe('Na página JobTitles (CREATE, UPDATE E DELETE)', () => {
         await expect(jobTitlesPage.campoTitulo).toHaveClass(/oxd-input--error/);     
     })
 
-    test.describe('UPDATE E DELETE', () => {
+    test.describe('UPDATE', () => {
         let dados
 
         test.beforeEach(async () => {
@@ -64,6 +64,35 @@ test.describe('Na página JobTitles (CREATE, UPDATE E DELETE)', () => {
             await expect(jobTitlesPage.mensagemAtualizado).toBeVisible()
             await expect(jobTitlesPage.obterLinhaDoCargo(dados.cargoEditado)).toBeVisible()
         })
+
+        test('Deve impedir edição de item repetido', async () => {
+            await jobTitlesPage.editarItem(dados.cargoPrincipal, dados.cargoExistente)
+
+            await expect(jobTitlesPage.erroTituloObrigatorio).toHaveText('Already exists')
+            await expect(jobTitlesPage.campoTitulo).toHaveClass(/oxd-input--error/)
+        })
     })
+
+test.describe('DELETE', () => {
+        let dados
+
+        test.beforeEach(async () => {
+            dados = gerarCargosTeste()
+            await jobTitlesPage.adicionarItem(dados.cargoDeletar)
+            await jobTitlesPage.excluirItem(dados.cargoDeletar)
+        })
+
+        test('Deletar item ao clicar em "yes"', async () => {
+            await jobTitlesPage.confirmarExclusao()
+            await expect(jobTitlesPage.mensagemDeletado).toBeVisible()
+            await expect(jobTitlesPage.obterLinhaDoCargo(dados.cargoDeletar)).toBeHidden()
+        })
+
+        test('Parar o cancelamento ao clicar em "no"', async () => {
+            await jobTitlesPage.cancelarExclusao()
+            await expect(jobTitlesPage.obterLinhaDoCargo(dados.cargoDeletar)).toBeVisible()
+        })
+    })
+        
 
 })
