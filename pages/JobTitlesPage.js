@@ -104,20 +104,24 @@ class JobTitlesPage {
       await expect(this.linhasTabela.first()).toBeVisible() //nova requisição após clicar na pŕoxima página
     }
   }
-
+  //respectivamente, nome atual e nome a ser inserido
   async editarItem(cargoEditar, novoCargo) {
+    //encontra a linha e clica no icone de edutar dentro dela
     const linha = await this.encontrarLinhaComPaginacao(cargoEditar)
     await linha.locator('i.oxd-icon.bi-pencil-fill').click()
-    await expect(this.campoTitulo).toHaveValue(cargoEditar)
-    await this.campoTitulo.fill(novoCargo)
+    //confirma novamente i value do input
+    await expect(this.campoTitulo).toHaveValue(cargoEditar) 
+    //digita o novo e salva
+    await this.campoTitulo.fill(novoCargo) 
     await this.botaoSalvar.click()
   }
 
-  async excluirItem(nomeCargo) {
+  async excluirItem(nomeCargo) { //solicitação de exclusão
     const linha = await this.encontrarLinhaComPaginacao(nomeCargo)
     await linha.locator('i.oxd-icon.bi-trash').click()
   }
 
+  //cenarios com modal de exclusão:
   async confirmarExclusao() {
     await this.page.getByRole('button', { name: 'Yes, Delete' }).click()
   }

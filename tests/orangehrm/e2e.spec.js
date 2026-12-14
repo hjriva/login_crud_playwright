@@ -4,9 +4,8 @@ const { LoginPage } = require('../../pages/LoginPage.js')
 const { gerarCargosTeste } = require('../../data/cargos.js')
 const { usuarioValido} = require('../../data/users.js') 
 
-
 test.describe('Teste ponta a ponta', () => {
-    test.use({ storageState: { cookies: [], origins: [] } })
+    test.use({ storageState: { cookies: [], origins: [] } }) 
 
     test('Deve executar jornada completa: Login -> Navegação -> Create -> Update -> Delete', async ({ page }) => {
     const loginPage = new LoginPage(page)
