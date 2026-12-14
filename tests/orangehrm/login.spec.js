@@ -2,35 +2,39 @@ const { test, expect } = require('@playwright/test')
 const { LoginPage } = require('../../pages/LoginPage.js')
 const { usuarioValido, senhaErrada, userErrado } = require('../../data/users.js') 
 
-
-
 test.describe('Testes Login', () => {   //agrupa todos os testes que precisam abrir a página de login
-        let paginaLogin
+        let paginaLogin //iniciada aqui por ser utilizada em todos os blocos de teste
         test.beforeEach(async ({page}) => {
             paginaLogin = new LoginPage(page)
             await paginaLogin.abrir()
         })
-
+    
+        //caminho feliz:
        test('Deve logar com credenciais corretas', async ({ page }) => {
             await paginaLogin.logar(usuarioValido.usuario, usuarioValido.senha)
             await expect(page).toHaveURL(/dashboard/)
         })
 
-        test('Deve mostrar "Required" sem senha', async () => {
+        //casos de credenciais faltantes
+
+        //deve aparecer um required somente no grupo de input de senha
+        test('Deve mostrar "Required" sem senha', async () => { 
             await paginaLogin.logar(usuarioValido.usuario, '')
             await expect(paginaLogin.requiredSenha).toBeVisible()
             await expect(paginaLogin.requiredUsuario).toBeHidden()
             await paginaLogin.confirmarNaTelaDeLogin()
         })
 
-        test('Deve mostrar "Required" sem user', async () => {
+        //deve aparecer um required somente no grupo de input de user
+        test('Deve mostrar "Required" sem user', async () => { 
             await paginaLogin.logar('', usuarioValido.senha)
             await expect(paginaLogin.requiredUsuario).toBeVisible()
             await expect(paginaLogin.requiredSenha).toBeHidden()
-             await paginaLogin.confirmarNaTelaDeLogin()
+            await paginaLogin.confirmarNaTelaDeLogin()
         })
 
-        test('Deve mostrar "Required" com campos vazios', async () => {
+        //ambos required visiveis
+        test('Deve mostrar "Required" com campos vazios', async () => {    
             await paginaLogin.logar('', '')
             await expect(paginaLogin.requiredUsuario).toBeVisible()
             await expect(paginaLogin.requiredSenha).toBeVisible()
@@ -38,7 +42,8 @@ test.describe('Testes Login', () => {   //agrupa todos os testes que precisam ab
              await paginaLogin.confirmarNaTelaDeLogin()
         })
 
-        test('Deve mostrar "Credenciais inválidas" com senha errada', async () => {
+        //casos de credenciais erradas:
+        test('Deve mostrar "Credenciais inválidas" com senha errada', async () => { 
             await paginaLogin.logar(senhaErrada.usuario, senhaErrada.senha)
             await expect(paginaLogin.mensagemErro).toBeVisible()
              await paginaLogin.confirmarNaTelaDeLogin()

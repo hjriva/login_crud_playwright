@@ -10,7 +10,7 @@ test.describe('READ', () => {
 
 
 test('Deve mostrar lista no corpo do html', async () => {
-    
+
     await jobTitlesPage.irParaDashboard()
     await jobTitlesPage.navegarPeloMenu()
     await expect(jobTitlesPage.tituloPagina).toHaveText('Job Titles')

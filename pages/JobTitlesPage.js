@@ -1,4 +1,4 @@
-const {expect } = require('@playwright/test')
+const {expect} = require('@playwright/test')
 
 class JobTitlesPage {
   constructor(page) {
@@ -11,19 +11,16 @@ class JobTitlesPage {
 
     //elementos da pagina job titles
     this.tituloPagina = page.getByRole('heading', { name: 'Job Titles' })
-    this.tabela = page.locator('.oxd-table')
+    this.tabela = page.locator('.oxd-table') //lista de itens
     this.linhasTabela = page.locator('.oxd-table-body .oxd-table-card')
     this.botaoAdicionar = page.getByRole('button', { name: 'Add' })
 
-
-
     //formulario de adicionar
-  
-  // JobTitlesPage.js (no constructor)
-      this.grupoTitulo = this.page
-  .locator('.oxd-input-group')
-  .filter({ has: this.page.getByText('Job Title') })
-      this.campoTitulo = this.grupoTitulo.getByRole('textbox')
+    //div pai do input de título de cargo
+    this.grupoTitulo = this.page.locator('.oxd-input-group').filter({ has: this.page.getByText('Job Title') }) 
+    //input de título de cargo:
+    this.campoTitulo = this.grupoTitulo.getByRole('textbox') 
+    //erro que aparece ao tentar salvar sem título:
     this.erroTituloObrigatorio = this.grupoTitulo.locator('.oxd-input-field-error-message')
     this.botaoSalvar = this.page.getByRole('button', { name: 'Save' })
 
@@ -31,32 +28,28 @@ class JobTitlesPage {
     this.mensagemSucesso = page.locator('.oxd-toast--success').getByText('Successfully Saved')
     this.mensagemAtualizado = page.locator('.oxd-toast--success').getByText('Successfully Updated')
     this.mensagemDeletado = page.locator('.oxd-toast--success').getByText('Successfully Deleted')
-
-    
-  
-  
   }
 
-
-  async irParaDashboard() { 
-    await this.page.goto('https://opensource-demo.orangehrmlive.com/web/index.php/dashboard/index', {
+  async irParaDashboard() { //sessão ativa
+    await this.page.goto('web/index.php/dashboard/index', {
       waitUntil: 'domcontentloaded'
     })
   }
 
-  async navegarPeloMenu() { // para teste de read
+  async navegarPeloMenu() { 
+    //navegação do menu, para teste de read
     await this.menuAdmin.click()
     await this.menuJob.click()
     await this.opcaoJobTitles.click()
   }
 
-
-  async abrirDireto() { //para teste de create, update e delete 
+  async abrirDireto() { 
+    //para teste de create, update e delete, que não testa navegação
     await this.page.goto('/web/index.php/admin/viewJobTitleList', {
       waitUntil: 'domcontentloaded'
     })
 
-    // Se a sessão do user.json expirou e caiu no Login, refaz o login automaticamente
+    // Se a sessão do user.json expirou e caiu no Login, refaz o login automaticamente (solução descartada por ora)
     /*const campoUsuario = this.page.getByRole('textbox', { name: 'Username' })
     if (await campoUsuario.isVisible({ timeout: 3000 }).catch(() => false)) {
       await campoUsuario.fill(usuarioValido.usuario)
@@ -69,12 +62,11 @@ class JobTitlesPage {
     }*/
   }
   
-
-  // JobTitlesPage.js
   async adicionarItem(cargoNovo) {
     await this.botaoAdicionar.click()
     await this.campoTitulo.click()
-    if (cargoNovo) {
+    //força input vazio caso o parametro não seja um valor truthy (como '')
+    if (cargoNovo) { 
       await this.campoTitulo.fill(cargoNovo)
     } else {
       await this.campoTitulo.clear()
@@ -83,29 +75,33 @@ class JobTitlesPage {
   }
 
   obterLinhaDoCargo(nomeCargo) { //sem async por não desempenhar uma ação, somente retorna um locator
-    return this.linhasTabela.filter({ hasText: nomeCargo })
+    return this.linhasTabela.filter({ hasText: nomeCargo }) //retorna a linha que tem o texto do parametro
   }
 
-  async encontrarLinhaComPaginacao(nomeCargo) { //para achar itens em outras paginas
-    await expect(this.linhasTabela.first()).toBeVisible()
+  //considera paginação, para cenários em que o item desejado pode estar em outras paginas da lista
+  async encontrarLinhaComPaginacao(nomeCargo) { 
+    await expect(this.linhasTabela.first()).toBeVisible() 
 
     const botaoProximaPagina = this.page.locator('.oxd-pagination-page-item--previous-next').filter({
       has: this.page.locator('i.bi-chevron-right')
-    })
+    }) //como usam a mesma classe, especifica por ter a flecha para a direita
 
     while (true) {
       const linha = this.obterLinhaDoCargo(nomeCargo)
+      //em loop, procura pela linha do cargo selecionado
 
       if ((await linha.count()) > 0) {
-        return linha
+        return linha //se tiver encontrado locator, retorna essa linha
       }
 
+        /*verifica se nao tiver mais botão de próxima pagina 
+        (caso não tenha e a linha não tenha sido encontrado, retornará false)*/
       if ((await botaoProximaPagina.count()) === 0) {
-        return linha
+        return linha 
       }
 
-      await botaoProximaPagina.click()
-      await expect(this.linhasTabela.first()).toBeVisible()
+      await botaoProximaPagina.click() //após verificação, avança para a próxima página 
+      await expect(this.linhasTabela.first()).toBeVisible() //nova requisição após clicar na pŕoxima página
     }
   }
 
@@ -135,9 +131,7 @@ class JobTitlesPage {
 module.exports = { JobTitlesPage }
 
 
-
-/*
-locators que peguei com codegen
+/*localizados com codegen
   await page.goto('https://opensource-demo.orangehrmlive.com/web/index.php/auth/login');
   await page.getByRole('textbox', { name: 'Username' }).click();
   await page.getByRole('textbox', { name: 'Username' }).fill('');
