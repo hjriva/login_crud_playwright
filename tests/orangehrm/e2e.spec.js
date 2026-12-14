@@ -5,18 +5,17 @@ const { gerarCargosTeste } = require('../../data/cargos.js')
 const { usuarioValido} = require('../../data/users.js') 
 
 test.describe('Teste ponta a ponta', () => {
-    test.use({ storageState: { cookies: [], origins: [] } }) 
-
     test('Deve executar jornada completa: Login -> Navegação -> Create -> Update -> Delete', async ({ page }) => {
+    //especificado no config para nao iniciar autenticado
     const loginPage = new LoginPage(page)
     const jobTitlesPage = new JobTitlesPage(page)
     const { cargoPrincipal, cargoEditado } = gerarCargosTeste()
 
+    //sequencializados com test.step
     await test.step('1. Realizar login como administrador', async () => {
         await loginPage.abrir()
         await loginPage.logar(usuarioValido.usuario, usuarioValido.senha)
         await expect(page).toHaveURL(/dashboard/)
-
     })
 
     await test.step('2. Navegar pelo menu até Job Titles', async () => {
@@ -27,7 +26,6 @@ test.describe('Teste ponta a ponta', () => {
     })
 
     await test.step('3. Criar novo cargo', async () => {
-
         await jobTitlesPage.adicionarItem(cargoPrincipal)
         await expect(jobTitlesPage.mensagemSucesso).toBeVisible()
         const linha = await jobTitlesPage.encontrarLinhaComPaginacao(cargoPrincipal)
