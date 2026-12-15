@@ -1,6 +1,6 @@
 const { test, expect } = require('@playwright/test')
 const { LoginPage } = require('../../pages/LoginPage.js')
-const { usuarioValido, senhaErrada, userErrado } = require('../../data/users.js') 
+const { usuarioValido, senhaErrada, userErrado } = require('../../data/Credenciais.js') 
 
 test.describe('Testes Login', () => {   //agrupa todos os testes que precisam abrir a página de login
         let paginaLogin //iniciada aqui por ser utilizada em todos os blocos de teste

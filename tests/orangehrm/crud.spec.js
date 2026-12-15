@@ -1,6 +1,6 @@
 const { test, expect } = require('@playwright/test')
 const { JobTitlesPage } = require('../../pages/JobTitlesPage.js')
-const { gerarCargosTeste } = require('../../data/cargos.js')
+const { gerarCargosTeste } = require('../../data/JobTitles.js')
 
 let jobTitlesPage //utilizada em todos os blocos
 let dados; //utilizada em update e delete para guardar cargos teste

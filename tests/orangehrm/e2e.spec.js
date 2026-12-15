@@ -1,8 +1,8 @@
 const { test, expect } = require('@playwright/test')
 const { JobTitlesPage } = require('../../pages/JobTitlesPage.js')
 const { LoginPage } = require('../../pages/LoginPage.js')
-const { gerarCargosTeste } = require('../../data/cargos.js')
-const { usuarioValido} = require('../../data/users.js') 
+const { gerarCargosTeste } = require('../../data/JobTitles.js')
+const { usuarioValido} = require('../../data/Credenciais.js') 
 
 test.describe('Teste ponta a ponta', () => {
     test('Deve executar jornada completa: Login -> Navegação -> Create -> Update -> Delete', async ({ page }) => {
