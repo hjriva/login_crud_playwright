@@ -1,7 +1,7 @@
 //preparação de ambiente para gerenciamento de sessao
 const { test: setup, expect } = require('@playwright/test')
 const { LoginPage } = require('../pages/LoginPage.js')
-const { usuarioValido } = require('../data/users.js')
+const { usuarioValido } = require('../data/Credenciais.js')
 
 const authFile = 'playwright/.auth/user.json' //arquivo que salva estado de de sessão
 

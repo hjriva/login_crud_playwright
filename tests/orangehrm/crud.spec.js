@@ -11,8 +11,8 @@ test.describe('READ', () => {
     })
 
 test('Deve mostrar lista no corpo do html', async () => {
-    await jobTitlesPage.irParaDashboard()
-    await jobTitlesPage.navegarPeloMenu()
+    await jobTitlesPage.AcessarDashboard()
+    await jobTitlesPage.NavegarPeloMenu()
     await expect(jobTitlesPage.tituloPagina).toHaveText('Job Titles')
     await expect(jobTitlesPage.tabela).toBeVisible()
     //pode variar conforme regra de negócio:

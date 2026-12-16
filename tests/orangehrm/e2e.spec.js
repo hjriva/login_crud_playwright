@@ -19,7 +19,7 @@ test.describe('Teste ponta a ponta', () => {
     })
 
     await test.step('2. Navegar pelo menu até Job Titles', async () => {
-        await jobTitlesPage.navegarPeloMenu()
+        await jobTitlesPage.NavegarPeloMenu()
         await expect(jobTitlesPage.tituloPagina).toHaveText('Job Titles')
         await expect(jobTitlesPage.tabela).toBeVisible()
         await expect(jobTitlesPage.linhasTabela.first()).toBeVisible() 

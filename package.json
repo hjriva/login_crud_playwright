@@ -1,7 +1,7 @@
 {
   "name": "login_crud_playwright",
   "version": "1.0.0",
-  "description": "",
+  "description": "Esse projeto tem o objetivo de consolidar os conhecimentos em automação de testes com a ferramenta Playwright, atendendo ao desafio de realizar a navegação por uma página de login e um CRUD.",
   "main": "index.js",
   "scripts": {},
   "repository": {
@@ -17,7 +17,10 @@
   },
   "homepage": "https://github.com/hjriva/login_crud_playwright#readme",
   "devDependencies": {
-    "@playwright/test": "^1.65.2",
+    "@playwright/test": "^1.66.0",
     "@types/node": "^26.6.11"
+  },
+  "directories": {
+    "test": "tests"
   }
 }

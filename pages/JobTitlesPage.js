@@ -30,13 +30,13 @@ class JobTitlesPage {
     this.mensagemDeletado = page.locator('.oxd-toast--success').getByText('Successfully Deleted')
   }
 
-  async irParaDashboard() { //sessão ativa
+  async AcessarDashboard() { //sessão ativa
     await this.page.goto('web/index.php/dashboard/index', {
       waitUntil: 'domcontentloaded'
     })
   }
 
-  async navegarPeloMenu() { 
+  async NavegarPeloMenu() { 
     //navegação do menu, para teste de read
     await this.menuAdmin.click()
     await this.menuJob.click()
